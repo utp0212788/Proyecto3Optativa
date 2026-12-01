@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rutas</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <header class="cabecera">
+        <div class="marca">
+            <span class="marca-icono" aria-hidden="true">R</span>
+            <div>
+                <h1>Rutas</h1>
+                <p>Administración de paradas de transporte público</p>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="panel panel-formulario" aria-labelledby="titulo-formulario">
+            <h2 id="titulo-formulario">Registrar parada</h2>
+            <form id="form-parada">
+                <input type="hidden" id="parada-id">
+
+                <label for="nombre">Nombre</label>
+                <input type="text" id="nombre" required placeholder="Ej. Parada Zócalo">
+
+                <label for="colonia">Colonia</label>
+                <input type="text" id="colonia" required placeholder="Ej. Centro">
+
+                <fieldset class="ubicacion">
+                    <legend>Ubicación</legend>
+                    <button type="button" id="btn-seleccionar" class="secundario" aria-controls="mapa" aria-pressed="false">Elegir punto en el mapa</button>
+                    <div class="coordenadas">
+                        <div class="campo">
+                            <label for="latitud">Latitud</label>
+                            <input type="number" id="latitud" step="any" min="-90" max="90" required placeholder="19.0431">
+                        </div>
+                        <div class="campo">
+                            <label for="longitud">Longitud</label>
+                            <input type="number" id="longitud" step="any" min="-180" max="180" required placeholder="-98.1937">
+                        </div>
+                    </div>
+                </fieldset>
+
+                <label for="rutas">Rutas (separadas por coma)</label>
+                <input type="text" id="rutas" placeholder="Ruta 1, Ruta 15, Ruta 72">
+
+                <label for="activa">Estado</label>
+                <select id="activa">
+                    <option value="true">Activa</option>
+                    <option value="false">Inactiva</option>
+                </select>
+
+                <div class="botones">
+                    <button type="submit" id="btn-guardar">Guardar</button>
+                    <button type="button" id="btn-cancelar" class="oculto">Cancelar</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="panel panel-mapa" aria-labelledby="titulo-mapa">
+            <div class="encabezado-panel">
+                <div>
+                    <h2 id="titulo-mapa">Mapa de paradas</h2>
+                    <p id="ayuda-mapa" role="status">Explora las paradas registradas en Puebla.</p>
+                </div>
+                <button type="button" id="btn-volver" class="secundario oculto">Volver al formulario</button>
+            </div>
+            <form id="form-recorrido" class="recorrido" aria-label="Recorrido a pie">
+                <div class="campo">
+                    <label for="origen">Parada de origen</label>
+                    <select id="origen" required disabled>
+                        <option value="">Selecciona una parada</option>
+                    </select>
+                </div>
+                <div class="campo">
+                    <label for="destino">Parada de destino</label>
+                    <select id="destino" required disabled>
+                        <option value="">Selecciona una parada</option>
+                    </select>
+                </div>
+                <div class="botones">
+                    <button id="btn-trazar" type="submit" disabled>Trazar a pie</button>
+                    <button id="btn-limpiar-recorrido" type="button" class="secundario oculto">Quitar recorrido</button>
+                </div>
+                <p id="estado-recorrido" role="status">Se necesitan dos paradas guardadas.</p>
+            </form>
+            <div id="mapa" aria-describedby="ayuda-mapa"></div>
+        </section>
+
+        <section class="panel panel-lista" aria-labelledby="titulo-lista">
+            <div class="encabezado-panel">
+                <h2 id="titulo-lista">Paradas registradas</h2>
+                <button id="btn-recargar" class="secundario" type="button">Actualizar lista</button>
+            </div>
+            <div id="mensaje" role="status"></div>
+            <div id="lista-paradas"></div>
+        </section>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="/static/app.js"></script>
+</body>
+</html>
